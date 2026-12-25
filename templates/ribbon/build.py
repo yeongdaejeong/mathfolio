@@ -93,7 +93,7 @@ else:
     portrait=f'<div class="portrait initials" aria-hidden="true">{txt(initials)}</div>'
 
 bio=''
-for field,heading in [('education','Education'),('positions','Academic Positions')]:
+for field,heading in [('education','Education'),('positions','Academic Appointments')]:
     if d.get(field):
         bio+=f'<h2>{heading}</h2><dl>'+''.join(f'<dt>{txt(date)}</dt><dd>{txt(line)}</dd>' for date,line in d[field])+'</dl>'
 if d.get("events"):

@@ -112,8 +112,8 @@ if d['events']:
         home+='<details'+(' open' if i==0 else '')+'><summary>'+t(y)+' events</summary>'+event_rows(d['events'][y])+'</details>'
     home+='</section>'
 home+=f'''</div><aside class="career"><section id="education"><h2>Education</h2>{education}</section>
-<section id="positions"><h2>Academic positions</h2>{positions}</section></aside>'''
-toc.extend([('education','Education'),('positions','Academic positions')])
+<section id="positions"><h2>Academic Appointments</h2>{positions}</section></aside>'''
+toc.extend([('education','Education'),('positions','Academic Appointments')])
 groups=[('preprints','Preprints'),('published','Published papers')]
 def jumps(rows):
     return ''.join(f'<a class="sub" href="#{key}">{label}</a>' for key,label in rows)
