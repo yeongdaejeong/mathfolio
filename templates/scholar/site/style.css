@@ -178,9 +178,10 @@ ol li.selected{background:var(--foot);box-shadow:-4px 0 var(--trim)}
 #colors .swatches [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
 #colors button:hover{box-shadow:0 0 0 1px var(--ink)}
 @media(max-width:760px){
- /* Contact scrolls over the bottom strip, beneath the floating Theme control. */
- .reading::after{content:"";position:fixed;inset:auto 0 0;height:48px;background:var(--page);z-index:2;pointer-events:none}
- #contact{position:relative;z-index:3}
+ /* The strip stops at the top of Contact. Theme stays fixed to the viewport. */
+ .reading{--strip:48px;scroll-padding-bottom:var(--strip)}
+ .reading main{padding-bottom:var(--strip)}
+ .reading-strip{position:sticky;bottom:0;height:var(--strip);margin-top:calc(-1 * var(--strip));background:var(--page);z-index:2}
  #colors-toggle{inset:auto auto 9px 12px;z-index:4}
  #contact{padding-left:clamp(6px,396px - 100vw,78px)}
  #colors{inset:auto auto 50px 4vw;max-height:calc(100dvh - 70px)}

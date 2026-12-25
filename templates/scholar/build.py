@@ -75,7 +75,7 @@ demo='<meta name="robots" content="noindex,nofollow">' if d['demo'] else ''
 notice='<div style="text-align:center;font-size:14px;padding:12px">Demo · Fictional profile and publications</div>' if d['demo'] else ''
 head=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">{demo}
-<meta name="generator" content="{VERSION}"><link rel="stylesheet" href="style.css?v=19">'''
+<meta name="generator" content="{VERSION}"><link rel="stylesheet" href="style.css?v=20">'''
 
 theme=d['theme']
 if theme not in ('A','B','C'):
@@ -131,7 +131,7 @@ for key,title,body,rows in pages:
     html=head+f'''<title>{name} | {title}</title><script>window.startTheme="{theme}"</script>
 <script src="colors.js?v=19"></script></head><body class="{key}">
 <header><div class="mast"><h1><a href="index.html">{name}</a></h1><nav aria-label="Main">{nav}</nav></div></header>
-<div class="reading" tabindex="0" role="region" aria-label="Page content"><main>{body}</main>
+<div class="reading" tabindex="0" role="region" aria-label="Page content"><main>{body}</main><div class="reading-strip" aria-hidden="true"></div>
 <footer id="contact"><h2>Contact</h2>{contact}<address>{address}</address><div id="academic-links">{profiles}</div>{notice}</footer></div>
 <button id="colors-toggle" popovertarget="colors" hidden></button><div id="colors" popover aria-label="Theme"></div>
 <button popovertarget="contents">☰　Contents</button><nav id="contents" popover aria-label="Contents">{menu}<a href="#contact">Contact</a></nav>
