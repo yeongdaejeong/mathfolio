@@ -180,5 +180,5 @@ ol li.selected{background:var(--foot);box-shadow:-4px 0 var(--trim)}
 @media(max-width:760px){
  #colors-toggle{inset:auto auto 9px 12px}
  #colors{inset:auto auto 50px 4vw;max-height:calc(100dvh - 70px)}
- .reading{margin-bottom:48px}
 }
+@media(max-width:360px){#academic-links{padding-left:24px}}
