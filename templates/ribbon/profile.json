@@ -133,7 +133,7 @@
       "heading": "Standing waves on a string",
       "summary": "A string fixed at both ends vibrates in a single mode. The nodes remain at rest as the string moves.",
       "images": [],
-      "statement": "For a positive integer n, the function u(x,t) = sin(nx) cos(nt) solves the wave equation on (0,π) with fixed ends and zero initial velocity.",
+      "statement": "For a positive integer n, the function $u(x,t)=\\sin(nx)\\cos(nt)$ solves the wave equation on $(0,\\pi)$ with fixed ends and zero initial velocity.",
       "citation": "[Sample] Mira Han, Standing waves on a string, lecture notes.",
       "url": "https://example.org/notes",
       "papers": [
@@ -149,7 +149,7 @@
       "heading": "Decay of a temperature mode",
       "summary": "High-frequency oscillations decay faster than low-frequency ones.",
       "images": [],
-      "statement": "Example 2. For each positive integer n, u(x,t) = exp(−n²t) sin(nx) solves uₜ = uₓₓ on (0,π) with zero boundary values.",
+      "statement": "Example 2. For each positive integer n, $u(x,t)=e^{-n^2t}\\sin(nx)$ solves $u_t=u_{xx}$ on $(0,\\pi)$ with zero boundary values.",
       "citation": "[Sample] Mira Han, Decay of a temperature mode, lecture notes.",
       "url": "https://example.org/notes",
       "papers": [
@@ -170,7 +170,7 @@
           "The first three Dirichlet eigenfunctions on an interval."
         ]
       ],
-      "statement": "Example 3. On (0,L) with L > 0, the eigenvalues of −d²/dx² with zero endpoint values are (nπ/L)² for n = 1, 2, … .",
+      "statement": "Example 3. On $(0,L)$ with $L>0$, the eigenvalues of $-d^2/dx^2$ with zero endpoint values are $(n\\pi/L)^2$ for $n=1,2,\\ldots$ .",
       "citation": "[Sample] Mira Han, The spectrum of an interval, lecture notes.",
       "url": "https://example.org/notes",
       "papers": [

@@ -141,7 +141,7 @@
           "Standing wave at t = 0 and t = π/3"
         ]
       ],
-      "statement": "Example 1. On 0 ≤ x ≤ π, the function u(x,t) = sin(x) cos(t) solves uₜₜ = uₓₓ with zero boundary values and initial velocity zero.",
+      "statement": "Example 1. On $0 \\le x \\le \\pi$, the function $u(x,t)=\\sin(x)\\cos(t)$ solves $u_{tt}=u_{xx}$ with zero boundary values and initial velocity zero.",
       "citation": "[Sample] Theo Linden, Standing waves on a string, lecture notes.",
       "url": "https://example.org/notes",
       "papers": [
@@ -154,7 +154,7 @@
       "heading": "Decay of a temperature mode",
       "summary": "High-frequency oscillations decay faster than low-frequency ones.",
       "images": [],
-      "statement": "Example 2. For each positive integer n, u(x,t) = exp(−n²t) sin(nx) solves uₜ = uₓₓ on (0,π) with zero boundary values.",
+      "statement": "Example 2. For each positive integer n, $u(x,t)=e^{-n^2t}\\sin(nx)$ solves $u_t=u_{xx}$ on $(0,\\pi)$ with zero boundary values.",
       "citation": "[Sample] Theo Linden, Decay of a temperature mode, lecture notes.",
       "url": "https://example.org/notes",
       "papers": [
@@ -167,7 +167,7 @@
       "heading": "The spectrum of an interval",
       "summary": "The length of an interval sets the scale of its Dirichlet eigenvalues.",
       "images": [],
-      "statement": "Example 3. On (0,L) with L > 0, the eigenvalues of −d²/dx² with zero endpoint values are (nπ/L)² for n = 1, 2, … .",
+      "statement": "Example 3. On $(0,L)$ with $L>0$, the eigenvalues of $-d^2/dx^2$ with zero endpoint values are $(n\\pi/L)^2$ for $n=1,2,\\ldots$ .",
       "citation": "[Sample] Theo Linden, The spectrum of an interval, lecture notes.",
       "url": "https://example.org/notes",
       "papers": [

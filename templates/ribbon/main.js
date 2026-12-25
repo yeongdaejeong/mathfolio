@@ -137,6 +137,7 @@ function search(show){
     row.append(element('time',p.year),info);
     results.append(row);
   }
+  window.renderFolioMath(results);
   results.scrollTop=0;
 }
 $('form').onsubmit=e=>{e.preventDefault();search(true)};

@@ -6,6 +6,12 @@ def tex(value):
     symbols = {'\\':r'\textbackslash{}','~':r'\textasciitilde{}','^':r'\textasciicircum{}','–':'--','—':'---'}
     return ''.join(symbols.get(c, '\\'+c if c in r'&%$_#{}' else c) for c in str(value))
 
+def title_tex(text):
+    # Preserve math delimiters and LaTeX commands; escape ordinary prose.
+    parts = re.split(r'(\$\$.*?\$\$|\\\[.*?\\\]|\\\(.*?\\\)|\$[^$]+\$)', text, flags=re.S)
+    return ''.join((part if part.startswith('$') else '$'+part[2:-2]+'$') if i%2 else tex(part)
+                   for i,part in enumerate(parts))
+
 def entry(p):
     if p.get('bibtex'):
         return p['bibtex'].strip()
@@ -24,7 +30,7 @@ def entry(p):
     if arxiv: fields.update(eprint=arxiv,archivePrefix='arXiv')
     if pre and not arxiv: fields['note']='Preprint'
     if urls: fields['url']=urls[0]
-    lines = ['  '+k+' = {'+('{'+tex(v)+'}' if k=='title' else tex(v))+'}' for k,v in fields.items()]
+    lines = ['  '+k+' = {'+('{'+title_tex(v)+'}' if k=='title' else tex(v))+'}' for k,v in fields.items()]
     return '@'+('misc' if pre else 'article')+'{'+key+str(p['year'])+'p'+str(p['id'])+',\n'+',\n'.join(lines)+'\n}'
 
 def embed(page, papers, design):

@@ -120,6 +120,7 @@ if not bio:
 if not papers:
     html=html.replace('<a href="#publications">Publications</a>','')
 html = runpy.run_path(str(root/'bibtex.py'))['embed'](html, d['papers'], 'ribbon')
+html = html.replace('</body>', (root/'katex.html').read_text(encoding='utf8')+'</body>', 1)
 (root/"site").mkdir(exist_ok=True)
 (root/"site/index.html").write_bytes(html.encode("utf8"))
 print("Built site/index.html",len(d["topics"]),"topics,",len(papers),"papers")

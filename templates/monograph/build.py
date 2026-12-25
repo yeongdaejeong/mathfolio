@@ -134,5 +134,6 @@ html+=f'''</section><section id="events"><h1>Events</h1>{event_rows(d['events'])
 <footer>{link(d['institution_url'],institution)}{notice}</footer><script src="reading.js?v=bulk1"></script></body></html>'''
 html=html.replace('</head>', '<style>@media screen and (max-width:760px){body.h nav.is-stuck{width:100%;margin-left:0;margin-right:0;box-sizing:border-box;padding-left:6vw;padding-right:6vw}}</style></head>', 1)
 html = runpy.run_path(str(root/'bibtex.py'))['embed'](html, d['papers'], 'monograph')
+html = html.replace('</body>', (root/'katex.html').read_text(encoding='utf8')+'</body>', 1)
 (site/'index.html').write_text(html,encoding='utf8')
 print('Updated site/index.html')
