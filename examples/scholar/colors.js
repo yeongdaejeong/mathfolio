@@ -92,12 +92,3 @@ const colorConfig = {"initial": "A", "palettes": {"A": {"--ink": "#182E46", "--p
     window.addEventListener('pageshow',()=>{load();apply();render()});
   });
 })();
-document.addEventListener('DOMContentLoaded', () => {
-  const reading = document.querySelector('.reading');
-  const contact = document.getElementById('contact');
-  if (!reading || !contact || !window.IntersectionObserver) return;
-  const observer = new IntersectionObserver(entries => {
-    document.body.classList.toggle('contact-visible', entries[entries.length - 1].isIntersecting);
-  }, {root: reading, rootMargin: '0px 0px -1px 0px'});
-  observer.observe(contact);
-});
