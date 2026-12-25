@@ -421,3 +421,7 @@ body.g{--edge:0px;font-size:12pt;line-height:1.4}
 .h .topics{flex-wrap:wrap}
 .h .topics button{overflow-wrap:anywhere;min-width:0}
 .h .intro .quick-links,.h .finding,.h .address dd{overflow-wrap:anywhere}
+
+@media screen and (max-width:760px){
+ .h nav.is-stuck{margin-inline:0;padding-inline:var(--edge)}
+}

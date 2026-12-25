@@ -417,3 +417,7 @@ body.g{--edge:0px;font-size:12pt;line-height:1.4}
 .h .chart img{width:100%;margin:0 auto}
 
 .h footer .updated{display:block;margin-top:8px;font:normal 14px/1.4 Edition,serif;color:#555;text-transform:none;letter-spacing:.02em}
+
+@media screen and (max-width:760px){
+ .h nav.is-stuck{margin-inline:0;padding-inline:var(--edge)}
+}
