@@ -1,4 +1,4 @@
-# Mathfolio Ribbon v1.1
+# Mathfolio Ribbon v1.2
 
 Extract the archive and open [the demo](site/index.html) in a browser with JavaScript enabled. The researcher and all eight publications are fictional.
 

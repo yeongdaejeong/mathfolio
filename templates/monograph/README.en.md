@@ -1,4 +1,4 @@
-# MathFolio Monograph v1.2 · Portable
+# MathFolio Monograph v1.3 · Portable
 
 ## Browser title
 

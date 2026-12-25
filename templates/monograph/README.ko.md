@@ -1,4 +1,4 @@
-# MathFolio Monograph v1.2 · Portable 사용 설명서
+# MathFolio Monograph v1.3 · Portable 사용 설명서
 
 ## 브라우저 탭 제목
 

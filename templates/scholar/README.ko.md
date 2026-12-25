@@ -1,4 +1,4 @@
-# Mathfolio Scholar v1.3 · Portable 사용 설명서
+# Mathfolio Scholar v1.4 · Portable 사용 설명서
 
 탭 제목은 profile.json의 name을 사용해 `이름 | Home` 또는 `이름 | Publications`로 표시합니다. 테마를 바꿔도 제목은 유지됩니다.
 

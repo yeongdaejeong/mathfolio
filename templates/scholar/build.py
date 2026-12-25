@@ -1,5 +1,5 @@
 """Run python build.py to update the two pages in site/."""
-VERSION='Mathfolio Scholar v1.3'
+VERSION='Mathfolio Scholar v1.4'
 from pathlib import Path
 from html import escape
 from urllib.parse import urlsplit
@@ -75,7 +75,7 @@ demo='<meta name="robots" content="noindex,nofollow">' if d['demo'] else ''
 notice='<div style="text-align:center;font-size:14px;padding:12px">Demo · Fictional profile and publications</div>' if d['demo'] else ''
 head=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">{demo}
-<meta name="generator" content="{VERSION}"><link rel="stylesheet" href="style.css?v=1.3-menu">'''
+<meta name="generator" content="{VERSION}"><link rel="stylesheet" href="style.css?v=1.4-menu">'''
 
 theme=d['theme']
 if theme not in ('A','B','C'):
@@ -123,7 +123,7 @@ pub=f'''<h2>Publications</h2><div class="filters" role="search">
 <button id="clear">Reset</button></div><div class="jump">{jumps(groups)}<output aria-live="polite"></output></div>'''
 for k,label in groups:
     pub+=f'<section id="{k}"><h3>{label}</h3><ol>'+''.join(map(record,papers_for(k=='preprints')))+'</ol></section>'
-pub+='<script defer src="filter.js?v=bulk1"></script>'
+pub+='<script defer src="filter.js?v=1.4"></script>'
 pages=[('index','Home',home,toc),('publications','Publications',pub,groups)]
 for key,title,body,rows in pages:
     nav=menu=''
@@ -133,7 +133,7 @@ for key,title,body,rows in pages:
         nav+=a
         menu+=a+(jumps(rows) if flag else '')
     html=head+f'''<title>{name} | {title}</title><script>window.startTheme="{theme}"</script>
-<script src="colors.js?v=1.3"></script></head><body class="{key}">
+<script src="colors.js?v=1.4"></script></head><body class="{key}">
 <header><div class="mast"><h1><a href="index.html">{name}</a></h1><nav aria-label="Main">{nav}</nav></div></header>
 <div class="reading" tabindex="0" role="region" aria-label="Page content"><main>{body}</main><div class="reading-strip" aria-hidden="true"></div>
 <footer id="contact"><h2>Contact</h2>{contact}<address>{address}</address><div id="academic-links">{profiles}</div>{notice}</footer></div>

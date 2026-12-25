@@ -1,4 +1,4 @@
-Mathfolio Ribbon v1.1
+Mathfolio Ribbon v1.2
 
 ZIP을 모두 풀고 START.html을 여세요. 예제는 site/index.html에 있습니다.
 한국어 설명서 README.ko.md
