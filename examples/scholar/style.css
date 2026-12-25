@@ -96,7 +96,7 @@ address{font-style:normal;font-size:14px}
  .mast{padding:16px 0 9px;gap:10px}
  .mast h1{font-size:clamp(24px,6.8vw,34px);max-width:calc(100% - 85px)}
  button[popovertarget]{inset:13px 12px auto auto;padding:8px 10px;font-size:12px}
- #contents{inset:54px 12px auto auto}
+ #contents{inset:auto auto 50px 12px}
  .reading{scrollbar-gutter:auto}
  .index main,main{padding:25px 0 32px}
  aside{padding-right:0}
@@ -177,12 +177,16 @@ ol li.selected{background:var(--foot);box-shadow:-4px 0 var(--trim)}
 #colors .swatches button{width:min(8vw,27px);aspect-ratio:1;border-radius:50%;background:var(--sample);border:1px solid #0002;justify-self:center}
 #colors .swatches [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
 #colors button:hover{box-shadow:0 0 0 1px var(--ink)}
+.contents-trigger svg{display:none}
 @media(max-width:760px){
- /* The strip stops at the top of Contact. Theme stays fixed to the viewport. */
+ /* The strip stops at the top of Contact. Contents stays fixed to the viewport. */
  .reading{--strip:48px;scroll-padding-bottom:var(--strip)}
  .reading main{padding-bottom:var(--strip)}
  .reading-strip{position:sticky;bottom:0;height:var(--strip);margin-top:calc(-1 * var(--strip));background:var(--page);z-index:2}
- #colors-toggle{inset:auto auto 9px 12px;z-index:4}
- #contact{padding-left:clamp(6px,396px - 100vw,78px)}
- #colors{inset:auto auto 50px 4vw;max-height:calc(100dvh - 70px)}
+ #colors-toggle{inset:13px 12px auto auto}
+ #colors{inset:54px 12px auto auto;max-height:calc(100dvh - 70px)}
+ button.contents-trigger{inset:auto auto 6px 12px;z-index:4;display:grid;place-items:center;width:36px;height:36px;padding:0}
+ .contents-trigger span{display:none}
+ .contents-trigger svg{display:block}
+ #contact{padding-left:clamp(6px,356px - 100vw,42px)}
 }
