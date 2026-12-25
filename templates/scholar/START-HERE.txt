@@ -1,4 +1,4 @@
-﻿Mathfolio Scholar v1.2 · Portable
+﻿Mathfolio Scholar v1.3 · Portable
 
 1. Preview / 미리보기     site/index.html
 2. 한국어 사용 설명서     README.ko.md

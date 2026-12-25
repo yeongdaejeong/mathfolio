@@ -1,4 +1,4 @@
-# Mathfolio Ribbon v1.0 사용 설명서
+# Mathfolio Ribbon v1.1 사용 설명서
 
 압축을 풀고 [예시 홈페이지](site/index.html)를 엽니다. 가상의 연구자와 논문 8편이 들어 있습니다. 미리보기에는 자바스크립트를 지원하는 브라우저만 필요합니다.
 

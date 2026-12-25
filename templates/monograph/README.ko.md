@@ -1,6 +1,6 @@
-# MathFolio Monograph v1.1 · Portable 사용 설명서
+# MathFolio Monograph v1.2 · Portable 사용 설명서
 
-## v1.1 브라우저 탭 제목
+## 브라우저 탭 제목
 
 profile.json의 name과 현재 활성 목차를 조합합니다. 예를 들어 Theo Linden | Home에서 Theo Linden | Research로 바뀝니다. 스크롤과 목차 이동에 따라 갱신되며 연구 분야 탭은 모두 Research로 표시됩니다.
 

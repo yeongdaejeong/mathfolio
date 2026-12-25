@@ -1,4 +1,4 @@
-# Mathfolio Scholar v1.2 · Portable
+# Mathfolio Scholar v1.3 · Portable
 
 Tab titles use the name in profile.json followed by `| Home` or `| Publications` in every theme.
 

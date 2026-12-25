@@ -13,7 +13,7 @@ def require(ok, message):
     if not ok:
         raise ValueError(message)
 
-require(d["template"] == "Mathfolio Ribbon v1.0", "Check template version")
+require(d["template"] == "Mathfolio Ribbon v1.1", "Check template version")
 require(type(d["demo"]) is bool, "demo must be true or false")
 if not d["demo"]:
     require(not re.search(r'example\.(org|com|edu)|Sample Institute|Mira Han|\[Sample\]|Journal of Sample Mathematics', json.dumps(d), re.I),

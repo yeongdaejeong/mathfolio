@@ -1,5 +1,5 @@
 """Run python build.py to update the one-page site."""
-VERSION='MathFolio Monograph v1.1'
+VERSION='MathFolio Monograph v1.2'
 from pathlib import Path
 from datetime import date
 from html import escape
@@ -76,7 +76,7 @@ demo='<meta name="robots" content="noindex,nofollow">' if d['demo'] else ''
 notice='<div style="text-align:center;font-size:14px;padding:12px">Demo · Fictional profile and publications</div>' if d['demo'] else ''
 head=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">{demo}
-<meta name="generator" content="{VERSION}"><link rel="stylesheet" href="style.css?v=fullwidth1">'''
+<meta name="generator" content="{VERSION}"><link rel="stylesheet" href="style.css?v=1.2">'''
 
 def picture(file,alt):
     if not file:

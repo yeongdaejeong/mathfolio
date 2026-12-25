@@ -1,6 +1,6 @@
-# MathFolio Monograph v1.1 · Portable
+# MathFolio Monograph v1.2 · Portable
 
-## Browser title in v1.1
+## Browser title
 
 The title combines name from profile.json with the active menu label. Scrolling or selecting a section updates it, for example Theo Linden | Home becomes Theo Linden | Research. Research tabs share the Research label.
 
