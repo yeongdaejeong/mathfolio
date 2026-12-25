@@ -96,7 +96,6 @@ home=f'''<aside><h2>{role}</h2><p>{institution}</p><p>{address}</p>{mail}
 toc=[('education','Education'),('positions','Academic positions'),('research','Research interests')]
 for i,topic in enumerate(d['topics']):
     title=t(topic['title'])
-    toc.append((f'topic-{i}',title))
     home+=f'<section id="topic-{i}"><h3>{title}</h3><ul>'
     for n in sorted(topic['papers'], key=lambda n: papers[n]['year'], reverse=True):
         p=papers[n]
