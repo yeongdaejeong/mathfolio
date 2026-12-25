@@ -178,7 +178,7 @@ ol li.selected{background:var(--foot);box-shadow:-4px 0 var(--trim)}
 #colors .swatches [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
 #colors button:hover{box-shadow:0 0 0 1px var(--ink)}
 @media(max-width:760px){
- #colors-toggle{inset:auto auto 9px 12px}
+ .theme-row{height:48px;display:flex;align-items:center;padding-left:12px}
+ #colors-toggle{position:static}
  #colors{inset:auto auto 50px 4vw;max-height:calc(100dvh - 70px)}
 }
-@media(max-width:360px){#academic-links{padding-left:24px}}
