@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape
 from urllib.parse import urlsplit
-import base64, json, re
+import base64, json, re, runpy
 
 root = Path(__file__).resolve().parent
 def read(name):
@@ -119,6 +119,7 @@ if not bio:
     html=html.replace('<a href="#more">More Info</a>','')
 if not papers:
     html=html.replace('<a href="#publications">Publications</a>','')
+html = runpy.run_path(str(root/'bibtex.py'))['embed'](html, d['papers'], 'ribbon')
 (root/"site").mkdir(exist_ok=True)
 (root/"site/index.html").write_bytes(html.encode("utf8"))
 print("Built site/index.html",len(d["topics"]),"topics,",len(papers),"papers")

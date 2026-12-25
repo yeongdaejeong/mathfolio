@@ -129,6 +129,7 @@ function search(show){
       link.rel='noopener';
       info.append(link);
     }
+    window.attachBibTeX(info,p.id,p.title);
     row.append(element('time',p.year),info);
     results.append(row);
   }

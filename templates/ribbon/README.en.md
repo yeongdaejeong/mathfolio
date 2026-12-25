@@ -20,3 +20,7 @@ Extract the archive and open [the demo](site/index.html) in a browser with JavaS
 ## Publish
 
 While demo is true, the page displays a demo notice and requests no indexing. This is not access control. Replace all sample records and media, set demo to false and rebuild. The builder rejects common sample markers and invalid paper references. Check your links, contact details, media permissions and mobile layout. Publish only site/index.html. Keep the editable package for future updates.
+
+## BibTeX
+
+Each publication includes a BibTeX preview, Copy and Download .bib. The builder uses the profile data offline. Separate author names with “ and ”. For precise journal fields or LaTeX math, add an optional bibtex string containing the complete entry to that paper in profile.json. Use a unique citation key. Keep bibtex.py beside build.py.

@@ -28,3 +28,7 @@ Keep index.html and publications.html together with the CSS and both scripts. Th
 Replace all sample materials and links. Confirm names, dates, permissions and contact details. Set demo to false and rebuild to remove the notice and noindex tag. Checks catch only some sample strings. Test links, search and mobile layout. Publish only the contents of site/ to a static host with index.html at the root. No server-side Python is required.
 
 If a build fails, check JSON with `python -m json.tool profile.json`. Look for missing quotes, trailing commas and invalid IDs. The browser may still show the last successful build.
+
+## BibTeX
+
+Each publication includes a BibTeX preview, Copy and Download .bib. The builder uses the profile data offline. Separate author names with “ and ”. For precise journal fields or LaTeX math, add an optional bibtex string containing the complete entry to that paper in profile.json. Use a unique citation key. Keep bibtex.py beside build.py.

@@ -3,7 +3,7 @@ VERSION='Mathfolio Scholar v1.3'
 from pathlib import Path
 from html import escape
 from urllib.parse import urlsplit
-import json, re
+import json, re, runpy
 
 root = Path(__file__).resolve().parent
 site = root / 'site'
@@ -137,5 +137,7 @@ for key,title,body,rows in pages:
 <button class="contents-trigger" popovertarget="contents" aria-label="Contents"><span>☰　Contents</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button><nav id="contents" popover aria-label="Contents">{menu}<a href="#contact">Contact</a></nav>
 <script>const menu=document.querySelector('#contents');menu.onclick=e=>{{if(e.target.closest('a'))menu.hidePopover()}}</script>
 </body></html>'''
+    if key=='publications':
+        html = runpy.run_path(str(root/'bibtex.py'))['embed'](html, d['papers'], 'scholar')
     (site/(key+'.html')).write_text(html,encoding='utf8')
 print('Updated site/index.html and site/publications.html')

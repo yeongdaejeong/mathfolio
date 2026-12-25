@@ -10,6 +10,8 @@ Three static website templates for mathematicians and academic researchers. [Ope
 
 The previews use fictional researchers. The three examples feature my advisor, **Professor Bongsuk Kwon** of UNIST. They are design demonstrations, not official university websites.
 
+Open **BibTeX** beside a publication to preview its citation, copy it or download an individual .bib file. Citations are included in the site and work offline.
+
 ## Choose a layout
 
 - **Scholar** separates the profile and searchable publications into two pages.
