@@ -75,7 +75,7 @@ demo='<meta name="robots" content="noindex,nofollow">' if d['demo'] else ''
 notice='<div style="text-align:center;font-size:14px;padding:12px">Demo · Fictional profile and publications</div>' if d['demo'] else ''
 head=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">{demo}
-<meta name="generator" content="{VERSION}"><link rel="stylesheet" href="style.css?v=1.3">'''
+<meta name="generator" content="{VERSION}"><link rel="stylesheet" href="style.css?v=1.3-menu">'''
 
 theme=d['theme']
 if theme not in ('A','B','C'):
@@ -90,10 +90,9 @@ def record(p):
 {t(p['authors'])}<br><em>{t(p['venue'])} · {p['year']}</em>{sources}</li>'''
 
 home=f'''<aside><h2>{role}</h2><p>{institution}</p><p>{address}</p>{mail}
-<section id="education"><h2>Education</h2>{education}</section>
-<section id="positions"><h2>Academic positions</h2>{positions}</section></aside>
+</aside>
 <div class="overview"><section id="research"><h2>Research interests</h2>'''
-toc=[('education','Education'),('positions','Academic positions'),('research','Research interests')]
+toc=[('research','Research interests')]
 for i,topic in enumerate(d['topics']):
     title=t(topic['title'])
     home+=f'<section id="topic-{i}"><h3>{title}</h3><ul>'
@@ -109,7 +108,9 @@ if d['events']:
     for i,y in enumerate(sorted(d['events'],reverse=True)):
         home+='<details'+(' open' if i==0 else '')+'><summary>'+t(y)+' events</summary>'+event_rows(d['events'][y])+'</details>'
     home+='</section>'
-home+='</div>'
+home+=f'''</div><aside class="career"><section id="education"><h2>Education</h2>{education}</section>
+<section id="positions"><h2>Academic positions</h2>{positions}</section></aside>'''
+toc.extend([('education','Education'),('positions','Academic positions')])
 groups=[('preprints','Preprints'),('published','Published papers')]
 def jumps(rows):
     return ''.join(f'<a class="sub" href="#{key}">{label}</a>' for key,label in rows)

@@ -196,6 +196,16 @@ ol li.selected{background:var(--foot);box-shadow:-4px 0 var(--trim)}
  .contents-trigger svg{display:block}
  #contact{padding-left:clamp(6px,356px - 100vw,42px)}
 }
+
+@media(min-width:761px){
+ .index main{row-gap:0;grid-template-rows:auto 1fr}
+ .index .overview{grid-column:2;grid-row:1 / 3}
+ .index .career{grid-column:1;grid-row:2}
+}
+@media(max-width:760px){
+ .index aside.career{border-bottom:0;margin-bottom:0;padding-bottom:0}
+ .index .career #education{margin-top:32px}
+}
 </style>
 <script src="colors.js?v=1.3"></script></head>
 <body class="index">
@@ -206,13 +216,6 @@ ol li.selected{background:var(--foot);box-shadow:-4px 0 var(--trim)}
 <p>Ulsan National Institute of Science and Technology (UNIST)</p>
 <p>Ulsan, Republic of Korea</p>
 <a href="mailto:bkwon@unist.ac.kr">bkwon@unist.ac.kr</a>
-<section id="education"><h2>Education</h2>
-<dl><dt>2009</dt><dd>Ph.D. in Mathematics<br>Indiana University Bloomington</dd></dl></section>
-<section id="positions"><h2>Academic positions</h2>
-<dl><dt>2023–present</dt><dd>Professor, UNIST</dd>
-<dt>2016–2022</dt><dd>Associate Professor, UNIST</dd>
-<dt>2012–2016</dt><dd>Assistant Professor, UNIST</dd>
-<dt>2009–2012</dt><dd>Visiting Assistant Professor, Texas A&amp;M University</dd></dl></section>
 </aside>
 <div class="overview"><section id="research"><h2>Research interests</h2>
 <section id="waves"><h3>Conservation laws and wave stability</h3><ul><li><a href="papers.html#paper-11">Uniform stability of degenerate Oleinik shocks and rarefaction waves under large perturbations&nbsp;<small>2026 · Preprint</small></a></li><li><a href="papers.html#paper-18">Long-time behavior towards shock profiles for the Navier-Stokes-Poisson system&nbsp;<small>2025</small></a></li><li><a href="papers.html#paper-47">Stability of planar shock fronts for multidimensional system of relaxation equations&nbsp;<small>2011</small></a></li></ul></section><section id="singularities"><h3>Singularity formation and wave breaking</h3><ul><li><a href="papers.html#paper-16">Structure of singularities for the Euler–Poisson system of ion dynamics&nbsp;<small>2026</small></a></li><li><a href="papers.html#paper-10">Emergence of cuspons through wave breaking&nbsp;<small>2026 · Preprint</small></a></li><li><a href="papers.html#paper-19">Singularity formation of hydromagnetic waves in cold plasma&nbsp;<small>2025</small></a></li></ul></section><section id="kinetic"><h3>Plasma dynamics and kinetic theory</h3><ul><li><a href="papers.html#paper-20">Approximate solutions for the Vlasov–Poisson system with boundary layers&nbsp;<small>2024</small></a></li><li><a href="papers.html#paper-22">Linear stability of solitary waves for the Euler-Poisson system&nbsp;<small>2022</small></a></li><li><a href="papers.html#paper-40">Global well-posedness and large-time behavior for the inhomogeneous Vlasov-Navier-Stokes equations&nbsp;<small>2015</small></a></li></ul></section>
@@ -222,7 +225,14 @@ ol li.selected{background:var(--foot);box-shadow:-4px 0 var(--trim)}
 </dl></details><details><summary>2025 events</summary><dl>
 <dt>Nov 6–8</dt><dd><a href="https://sites.google.com/view/krjpworkshop-mth/home">Korea–Japan Workshop on Mathematical Analysis of Compressible Fluids</a><small>Mokpo, Republic of Korea</small></dd>
 <dt>Jul 7–11</dt><dd><a href="https://sites.google.com/view/paris-seoul-fluid-2025/home">Paris–Seoul Joint Workshop on Fluid Dynamics</a><small>Paris, France</small></dd>
-</dl></details></section></div></main><div class="reading-strip" aria-hidden="true"></div>
+</dl></details></section></div><aside class="career"><section id="education"><h2>Education</h2>
+<dl><dt>2009</dt><dd>Ph.D. in Mathematics<br>Indiana University Bloomington</dd></dl></section>
+<section id="positions"><h2>Academic positions</h2>
+<dl><dt>2023–present</dt><dd>Professor, UNIST</dd>
+<dt>2016–2022</dt><dd>Associate Professor, UNIST</dd>
+<dt>2012–2016</dt><dd>Assistant Professor, UNIST</dd>
+<dt>2009–2012</dt><dd>Visiting Assistant Professor, Texas A&amp;M University</dd></dl></section>
+</aside></main><div class="reading-strip" aria-hidden="true"></div>
 <footer id="contact"><h2>Contact</h2>
 <div><a href="mailto:bkwon@unist.ac.kr">bkwon@unist.ac.kr</a> <span>·</span> <a href="tel:+82522173142">+82 52 217 3142</a></div>
 <address>UNIST, Ulsan 44919, Republic of Korea</address>
@@ -235,6 +245,6 @@ ol li.selected{background:var(--foot);box-shadow:-4px 0 var(--trim)}
 <button id="colors-toggle" popovertarget="colors" hidden></button>
 <div id="colors" popover aria-label="Theme"></div>
 <button class="contents-trigger" popovertarget="contents" aria-label="Contents"><span>☰　Contents</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
-<nav id="contents" popover aria-label="Contents"><a href="home.html" aria-current="page">Home</a><a class="sub" href="#education">Education</a><a class="sub" href="#positions">Academic positions</a><a class="sub" href="#research">Research interests</a><a class="sub" href="#events">Events</a><a href="papers.html">Publications</a><a href="#contact">Contact</a></nav>
+<nav id="contents" popover aria-label="Contents"><a href="home.html" aria-current="page">Home</a><a class="sub" href="#research">Research interests</a><a class="sub" href="#events">Events</a><a class="sub" href="#education">Education</a><a class="sub" href="#positions">Academic positions</a><a href="papers.html">Publications</a><a href="#contact">Contact</a></nav>
 <script>const menu=document.querySelector('#contents');menu.onclick=e=>{if(e.target.closest('a'))menu.hidePopover()}</script>
 </body></html>
