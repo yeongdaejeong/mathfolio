@@ -14,6 +14,7 @@ function filter(changed = false) {
     p.hidden = (year.value && p.dataset.year !== year.value) || !words.every(w => index[i].includes(w));
     if (!p.hidden) count++;
   });
+  document.getElementById('bib')?.setResults?.(papers.filter(p=>!p.hidden).map(p=>p.id.slice(6)));
   for (const section of sections) {
     section.hidden = !section.querySelector('li:not([hidden])');
     for (const link of document.querySelectorAll('a[href="#'+section.id+'"]')) link.hidden = section.hidden;

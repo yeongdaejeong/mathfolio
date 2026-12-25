@@ -131,7 +131,7 @@ html+=f'''</section><section id="events"><h1>Events</h1>{event_rows(d['events'])
 <section id="contact"><h1>Contact</h1><dl class="address"><dt>Contact</dt><dd>{contact}</dd><dt>Address</dt><dd>{address}</dd></dl>
 <h2>Research Profiles</h2><div class="academic-links">{profiles}</div>
 <h2>Education</h2>{education}<h2>Academic Positions</h2>{positions}</section></main>
-<footer>{link(d['institution_url'],institution)}{notice}</footer><script src="reading.js"></script></body></html>'''
+<footer>{link(d['institution_url'],institution)}{notice}</footer><script src="reading.js?v=bulk1"></script></body></html>'''
 html=html.replace('</head>', '<style>@media screen and (max-width:760px){body.h nav.is-stuck{width:100%;margin-left:0;margin-right:0;box-sizing:border-box;padding-left:6vw;padding-right:6vw}}</style></head>', 1)
 html = runpy.run_path(str(root/'bibtex.py'))['embed'](html, d['papers'], 'monograph')
 (site/'index.html').write_text(html,encoding='utf8')

@@ -120,7 +120,7 @@ pub=f'''<h2>Publications</h2><div class="filters" role="search">
 <button id="clear">Reset</button></div><div class="jump">{jumps(groups)}<output aria-live="polite"></output></div>'''
 for k,label in groups:
     pub+=f'<section id="{k}"><h3>{label}</h3><ol>'+''.join(map(record,papers_for(k=='preprints')))+'</ol></section>'
-pub+='<script defer src="filter.js"></script>'
+pub+='<script defer src="filter.js?v=bulk1"></script>'
 pages=[('index','Home',home,toc),('publications','Publications',pub,groups)]
 for key,title,body,rows in pages:
     nav=menu=''

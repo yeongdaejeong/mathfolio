@@ -110,12 +110,16 @@ function search(show){
   results.hidden=!show;
   browse.textContent=show?'Reset':'View all publications ('+papers.length+')';
   $('output').textContent='';
-  if(!show)return;
+  if(!show){
+    document.getElementById('bib')?.setResults?.(papers.map(p=>p.id));
+    return;
+  }
   const hits=papers.filter(p=>{
     if(yearFilter.value && String(p.year)!==yearFilter.value)return false;
     const text=normalize([p.year,p.title,p.authors,p.venue,...Object.values(p.links)].join(' '));
     return terms.every(t=>text.includes(t));
   });
+  document.getElementById('bib')?.setResults?.(hits.map(p=>p.id));
   $('output').textContent=hits.length+(hits.length===1?' publication':' publications');
   if(!hits.length)results.append(element('p','No matches. Try a different title, author or year.'));
   for(const p of hits){

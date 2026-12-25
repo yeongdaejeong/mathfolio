@@ -24,3 +24,5 @@ While demo is true, the page displays a demo notice and requests no indexing. Th
 ## BibTeX
 
 Each publication includes a BibTeX preview, Copy and Download .bib. The builder uses the profile data offline. Separate author names with “ and ”. For precise journal fields or LaTeX math, add an optional bibtex string containing the complete entry to that paper in profile.json. Use a unique citation key. Keep bibtex.py beside build.py.
+
+Use ↓ BibTeX to download all matches in one .bib file. The number shows how many entries will be saved. Clear the search and year filters to export all publications.

@@ -91,6 +91,8 @@ if(input){
 
   list.forEach((p,i)=>{p.hidden=!!(year.value&&year.value!==p.dataset.year)||!words.every(w=>terms[i].includes(w)); if(!p.hidden)n++})
 
+  // Capture every match before the More control collapses the list.
+  document.getElementById('bib')?.setResults?.(list.filter(p=>!p.hidden).map(p=>p.id.slice(6)))
   let shown=n
 
   for(const id of ['preprints','published']){

@@ -238,6 +238,16 @@ button.bib-open:hover{text-decoration-thickness:2px}
 #bib [role=status]{font:14px/1.4 Arial,sans-serif;color:var(--fg);margin-right:auto}
 #bib [role=status]:empty{display:none}
 #bib :focus-visible,button.bib-open:focus-visible{outline:2px solid var(--bc,currentColor);outline-offset:2px}
+button#bib-export{position:static;inset:auto;display:inline-flex;align-items:center;gap:5px;margin:0 0 0 auto;padding:5px 0;min-height:32px;box-shadow:none;border:0;border-radius:0;background:transparent;color:var(--accent,var(--blue,inherit));font:inherit;font-style:normal;line-height:1.35;white-space:nowrap;cursor:pointer}
+#bib-export svg{width:15px;height:15px;flex:none}
+#bib-export:enabled:hover{text-decoration:underline;text-underline-offset:3px}
+#bib-export:disabled{opacity:.55;cursor:default}
+#bib-export:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.jump #bib-export{margin-left:0}
+.jump:has(#bib-export),#publications .links:has(#bib-export){row-gap:3px}
+#publications .tools:has(#bib-export){align-items:center;flex-wrap:wrap;gap:2px 12px}
+#publications .tools:has(#bib-export) output:empty{display:none}
+@media print{button#bib-export{display:none}}
 @media print{button.bib-open,#bib{display:none!important}}
 </style></head>
 <body>
@@ -496,12 +506,16 @@ function search(show){
   results.hidden=!show;
   browse.textContent=show?'Reset':'View all publications ('+papers.length+')';
   $('output').textContent='';
-  if(!show)return;
+  if(!show){
+    document.getElementById('bib')?.setResults?.(papers.map(p=>p.id));
+    return;
+  }
   const hits=papers.filter(p=>{
     if(yearFilter.value && String(p.year)!==yearFilter.value)return false;
     const text=normalize([p.year,p.title,p.authors,p.venue,...Object.values(p.links)].join(' '));
     return terms.every(t=>text.includes(t));
   });
+  document.getElementById('bib')?.setResults?.(hits.map(p=>p.id));
   $('output').textContent=hits.length+(hits.length===1?' publication':' publications');
   if(!hits.length)results.append(element('p','No matches. Try a different title, author or year.'));
   for(const p of hits){
@@ -781,12 +795,33 @@ function protectRows(panel,rows){
    }
    if(token===sequence)status.textContent='Copied';
  };
- dialog.querySelector('.bib-save').onclick=()=>{
+ function download(text,name){
    const link=document.createElement('a');
-   link.href=URL.createObjectURL(new Blob([field.value],{type:'application/x-bibtex;charset=utf-8'}));
-   link.download=filename;dialog.append(link);link.click();link.remove();
+   link.href=URL.createObjectURL(new Blob([text],{type:'application/x-bibtex;charset=utf-8'}));
+   link.download=name;
+   document.body.append(link);
+   link.click();
+   link.remove();
    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ }
+ dialog.querySelector('.bib-save').onclick=()=>download(field.value,filename);
+ const target=document.querySelector(dialog.classList.contains('scholar')?'.jump':dialog.classList.contains('monograph')?'#publications .links':'#publications .tools');
+ const button=document.createElement('button');
+ button.type='button';
+ button.id='bib-export';
+ button.innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span></span>';
+ target.append(button);
+ let matches=[];
+ dialog.setResults=ids=>{
+   matches=ids.map(id=>entries[id]);
+   const count=matches.length;
+   button.disabled=!count || matches.some(value=>!value);
+   button.lastElementChild.textContent='BibTeX ('+count+')';
+   button.title='Download BibTeX for '+count+' matching '+(count===1?'publication':'publications');
+   button.setAttribute('aria-label',button.title);
  };
+ dialog.setResults(Object.keys(entries));
+ button.onclick=()=>download(matches.join('\n\n')+'\n','publications-'+matches.length+'.bib');
 })();
 </script>
 </body></html>
