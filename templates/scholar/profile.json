@@ -113,6 +113,7 @@
   "topics": [
     {
       "title": "Graph coloring",
+      "summary": "For a graph $G$, we study its chromatic number $\\chi(G)$.",
       "papers": [
         1,
         7

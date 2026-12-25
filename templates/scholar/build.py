@@ -95,7 +95,10 @@ home=f'''<aside><h2>{role}</h2><p>{institution}</p><p>{address}</p>{mail}
 toc=[('research','Research interests')]
 for i,topic in enumerate(d['topics']):
     title=t(topic['title'])
-    home+=f'<section id="topic-{i}"><h3>{title}</h3><ul>'
+    home+=f'<section id="topic-{i}"><h3><span>{title}</span></h3>'
+    if topic.get('summary'):
+        home+=f'<p>{t(topic["summary"])}</p>'
+    home+='<ul>'
     for n in sorted(topic['papers'], key=lambda n: papers[n]['year'], reverse=True):
         p=papers[n]
         stamp=str(p['year'])+(' · Preprint' if p['venue']=='Preprint' else '')
@@ -140,5 +143,6 @@ for key,title,body,rows in pages:
 </body></html>'''
     if key=='publications':
         html = runpy.run_path(str(root/'bibtex.py'))['embed'](html, d['papers'], 'scholar')
+    html = html.replace('</body>', (root/'katex.html').read_text(encoding='utf8')+'</body>', 1)
     (site/(key+'.html')).write_text(html,encoding='utf8')
 print('Updated site/index.html and site/publications.html')

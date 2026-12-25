@@ -34,3 +34,12 @@ If a build fails, check JSON with `python -m json.tool profile.json`. Look for m
 Each publication includes a BibTeX preview, Copy and Download .bib. The builder uses the profile data offline. Separate author names with “ and ”. For precise journal fields or LaTeX math, add an optional bibtex string containing the complete entry to that paper in profile.json. Use a unique citation key. Keep bibtex.py beside build.py.
 
 Use ↓ BibTeX to download all matches in one .bib file. The number shows how many entries will be saved. Clear the search and year filters to export all publications.
+
+## Math in Research and Publications
+
+Use KaTeX in topic titles, optional topic summaries (summary) and paper titles. Inline delimiters are $...$ and \(...\). Use $$...$$ or \[...\] for a separate equation in a research paragraph. Keep titles inline. In profile.json, double every backslash.
+
+    "summary": "For $u_0 \\in H^1(\\mathbb{R})$, we study $$u_t+u u_x=\\nu u_{xx}.$$"
+    "title": "Stability in $L^2(\\mathbb{R})$"
+
+Keep katex.html next to build.py. It contains KaTeX 0.19.2, auto-render, fonts and the MIT notice. The generated page works offline. An explicit bibtex field is kept verbatim.
