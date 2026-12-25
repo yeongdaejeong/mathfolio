@@ -1,0 +1,162 @@
+{
+  "template": "Mathfolio Scholar v1.2",
+  "demo": true,
+  "name": "Sora Vale",
+  "role": "Assistant Professor of Mathematics",
+  "institution": "Example University",
+  "address": "Department of Mathematics, Room 204",
+  "email": "sora@example.org",
+  "phone": "",
+  "profiles": {
+    "Research profile": "https://example.org/profile",
+    "Group": "https://example.org/group"
+  },
+  "education": [
+    [
+      "2021",
+      "Ph.D. in Mathematics, Example University"
+    ]
+  ],
+  "positions": [
+    [
+      "2023–present",
+      "Assistant Professor, Example University"
+    ],
+    [
+      "2021–2023",
+      "Postdoctoral Fellow, Example University"
+    ]
+  ],
+  "papers": [
+    {
+      "id": 1,
+      "year": 2026,
+      "title": "Edge colorings of sparse graphs",
+      "authors": "Sora Vale",
+      "venue": "Preprint",
+      "links": {
+        "Paper": "https://example.org/papers/1"
+      }
+    },
+    {
+      "id": 2,
+      "year": 2026,
+      "title": "Cycles in layered networks",
+      "authors": "Sora Vale",
+      "venue": "Preprint",
+      "links": {
+        "Paper": "https://example.org/papers/2"
+      }
+    },
+    {
+      "id": 3,
+      "year": 2025,
+      "title": "Counting paths in trees",
+      "authors": "Sora Vale",
+      "venue": "Preprint",
+      "links": {
+        "Paper": "https://example.org/papers/3"
+      }
+    },
+    {
+      "id": 4,
+      "year": 2025,
+      "title": "Balanced partitions of graphs",
+      "authors": "Sora Vale",
+      "venue": "Preprint",
+      "links": {
+        "Paper": "https://example.org/papers/4"
+      }
+    },
+    {
+      "id": 5,
+      "year": 2024,
+      "title": "Matchings in regular networks",
+      "authors": "Sora Vale",
+      "venue": "Journal of Sample Mathematics",
+      "links": {
+        "Paper": "https://example.org/papers/5"
+      }
+    },
+    {
+      "id": 6,
+      "year": 2024,
+      "title": "Random walks on geometric graphs",
+      "authors": "Sora Vale",
+      "venue": "Journal of Sample Mathematics",
+      "links": {
+        "Paper": "https://example.org/papers/6"
+      }
+    },
+    {
+      "id": 7,
+      "year": 2023,
+      "title": "Coloring finite lattices",
+      "authors": "Sora Vale",
+      "venue": "Journal of Sample Mathematics",
+      "links": {
+        "Paper": "https://example.org/papers/7"
+      }
+    },
+    {
+      "id": 8,
+      "year": 2023,
+      "title": "Extremal families of sets",
+      "authors": "Sora Vale",
+      "venue": "Journal of Sample Mathematics",
+      "links": {
+        "Paper": "https://example.org/papers/8"
+      }
+    }
+  ],
+  "theme": "A",
+  "topics": [
+    {
+      "title": "Graph coloring",
+      "papers": [
+        1,
+        7
+      ]
+    },
+    {
+      "title": "Networks and random walks",
+      "papers": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "title": "Extremal combinatorics",
+      "papers": [
+        4,
+        5,
+        8
+      ]
+    }
+  ],
+  "events": {
+    "2026": [
+      [
+        "Sep 15",
+        "Discrete Mathematics Seminar",
+        "Example University",
+        ""
+      ],
+      [
+        "Mar 3",
+        "Workshop on Graph Theory",
+        "Example University",
+        ""
+      ]
+    ],
+    "2025": [
+      [
+        "Nov 5",
+        "Networks Seminar",
+        "Example University",
+        ""
+      ]
+    ]
+  }
+}

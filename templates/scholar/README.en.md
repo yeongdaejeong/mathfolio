@@ -1,0 +1,30 @@
+# Mathfolio Scholar v1.2 · Portable
+
+Tab titles use the name in profile.json followed by `| Home` or `| Publications` in every theme.
+
+## Start
+
+1. Extract the complete ZIP. Open [site/index.html](site/index.html) locally to preview the fictional demo. Keep a backup copy.
+2. Edit profile.json in UTF-8. Keep template unchanged and demo set to true during editing. Use the original file as a complete example. Do not mix editions.
+3. In the folder with build.py, run `py -3 build.py` or `python build.py` on Windows, or `python3 build.py` on macOS/Linux. Use Python 3.10 or newer. No third-party libraries are required.
+4. Refresh the browser after a successful build. Generated HTML is overwritten on each build. Edit site/style.css for styling.
+
+## Data
+
+Set name, role, institution, address and email. Phone is optional. Profiles map display labels to full web URLs. Education and positions are arrays of date and description pairs. An event row contains date, title, place and URL. An empty URL means plain text.
+
+Add each paper once to the top-level papers array. Keep a unique positive integer id and a numeric year. Use the exact venue Preprint for unpublished work, otherwise enter journal, volume and pages. The year is printed separately. Use absolute URLs including https://doi.org/ for DOI links, or an empty links object. Remove references from topics before deleting a paper.
+
+```json
+{"id":101,"year":2026,"title":"Paper title","authors":"A. Author","venue":"Preprint","links":{"PDF":"https://example.org/paper.pdf"}}
+```
+
+## Scholar
+
+Keep index.html and publications.html together with the CSS and both scripts. Theme A, B or C sets the default palette. The Theme menu previews changes for the tab. Set `theme` in JSON to change the default. Topics have a title and paper IDs, e.g. `{"title":"Geometry","papers":[1,3]}`. A title on Home highlights its record on Publications. Filter by year or text and use Reset to clear. Group events by year, e.g. `{"2026":[["May 8","Seminar","Seoul",""]]}`. An empty object hides Events.
+
+## Publish
+
+Replace all sample materials and links. Confirm names, dates, permissions and contact details. Set demo to false and rebuild to remove the notice and noindex tag. Checks catch only some sample strings. Test links, search and mobile layout. Publish only the contents of site/ to a static host with index.html at the root. No server-side Python is required.
+
+If a build fails, check JSON with `python -m json.tool profile.json`. Look for missing quotes, trailing commas and invalid IDs. The browser may still show the last successful build.

@@ -1,0 +1,8 @@
+﻿Mathfolio Scholar v1.2 · Portable
+
+1. Preview / 미리보기     site/index.html
+2. 한국어 사용 설명서     README.ko.md
+3. English guide         README.en.md
+4. Edit / 편집            profile.json
+5. Build / 다시 만들기    python build.py
+6. Publish / 공개         site/ only

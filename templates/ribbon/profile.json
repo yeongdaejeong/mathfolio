@@ -1,0 +1,187 @@
+{
+  "template": "Mathfolio Ribbon v1.0",
+  "demo": true,
+  "name": "Mira Han",
+  "role": "Assistant Professor of Mathematics",
+  "institution": "Sample Institute",
+  "address": "Room 204, Science Hall",
+  "email": "mira@example.org",
+  "phone": "",
+  "profiles": {
+    "Research group": "https://example.org/group",
+    "Publications archive": "https://example.org/papers"
+  },
+  "education": [
+    [
+      "2021",
+      "Ph.D. in Mathematics, Sample Institute"
+    ]
+  ],
+  "positions": [
+    [
+      "2023–present",
+      "Assistant Professor, Sample Institute"
+    ],
+    [
+      "2021–2023",
+      "Postdoctoral Fellow, Sample Institute"
+    ]
+  ],
+  "papers": [
+    {
+      "id": 1,
+      "year": 2026,
+      "title": "Modes on a vibrating string",
+      "authors": "Mira Han",
+      "venue": "Preprint",
+      "links": {
+        "Paper": "https://example.org/papers/1"
+      }
+    },
+    {
+      "id": 2,
+      "year": 2026,
+      "title": "A note on insulated boundaries",
+      "authors": "Mira Han",
+      "venue": "Preprint",
+      "links": {
+        "Paper": "https://example.org/papers/2"
+      }
+    },
+    {
+      "id": 3,
+      "year": 2025,
+      "title": "Decay of higher harmonics",
+      "authors": "Mira Han",
+      "venue": "Preprint",
+      "links": {
+        "Paper": "https://example.org/papers/3"
+      }
+    },
+    {
+      "id": 4,
+      "year": 2025,
+      "title": "Energy estimates for periodic waves",
+      "authors": "Mira Han",
+      "venue": "Preprint",
+      "links": {
+        "Paper": "https://example.org/papers/4"
+      }
+    },
+    {
+      "id": 5,
+      "year": 2024,
+      "title": "Rescaling the heat kernel",
+      "authors": "Mira Han",
+      "venue": "Journal of Sample Mathematics",
+      "links": {
+        "Paper": "https://example.org/papers/5"
+      }
+    },
+    {
+      "id": 6,
+      "year": 2024,
+      "title": "Spectral gaps on intervals",
+      "authors": "Mira Han",
+      "venue": "Journal of Sample Mathematics",
+      "links": {
+        "Paper": "https://example.org/papers/6"
+      }
+    },
+    {
+      "id": 7,
+      "year": 2023,
+      "title": "A comparison of Fourier bases",
+      "authors": "Mira Han",
+      "venue": "Journal of Sample Mathematics",
+      "links": {
+        "Paper": "https://example.org/papers/7"
+      }
+    },
+    {
+      "id": 8,
+      "year": 2023,
+      "title": "Waves in bounded domains",
+      "authors": "Mira Han",
+      "venue": "Journal of Sample Mathematics",
+      "links": {
+        "Paper": "https://example.org/papers/8"
+      }
+    }
+  ],
+  "department": "Department of Mathematics",
+  "portrait": "",
+  "institution_url": "https://example.org",
+  "about": "I study how waves travel and heat spreads. My research connects partial differential equations, spectral theory, and Fourier analysis on bounded domains.",
+  "events": [
+    [
+      "12 Oct 2026",
+      "Analysis Seminar",
+      "Sample Institute",
+      ""
+    ],
+    [
+      "4 May 2025",
+      "Workshop on Waves",
+      "Sample Institute",
+      ""
+    ]
+  ],
+  "topics": [
+    {
+      "title": "Wave Motion",
+      "heading": "Standing waves on a string",
+      "summary": "A string fixed at both ends vibrates in a single mode. The nodes remain at rest as the string moves.",
+      "images": [],
+      "statement": "For a positive integer n, the function u(x,t) = sin(nx) cos(nt) solves the wave equation on (0,π) with fixed ends and zero initial velocity.",
+      "citation": "[Sample] Mira Han, Standing waves on a string, lecture notes.",
+      "url": "https://example.org/notes",
+      "papers": [
+        1,
+        4,
+        8
+      ],
+      "animation": "standing-wave",
+      "video": ""
+    },
+    {
+      "title": "Heat Flow",
+      "heading": "Decay of a temperature mode",
+      "summary": "High-frequency oscillations decay faster than low-frequency ones.",
+      "images": [],
+      "statement": "Example 2. For each positive integer n, u(x,t) = exp(−n²t) sin(nx) solves uₜ = uₓₓ on (0,π) with zero boundary values.",
+      "citation": "[Sample] Mira Han, Decay of a temperature mode, lecture notes.",
+      "url": "https://example.org/notes",
+      "papers": [
+        2,
+        3,
+        5
+      ],
+      "animation": "",
+      "video": ""
+    },
+    {
+      "title": "Spectral Theory",
+      "heading": "The spectrum of an interval",
+      "summary": "The length of an interval sets the scale of its Dirichlet eigenvalues.",
+      "images": [
+        [
+          "modes.svg",
+          "The first three Dirichlet eigenfunctions on an interval."
+        ]
+      ],
+      "statement": "Example 3. On (0,L) with L > 0, the eigenvalues of −d²/dx² with zero endpoint values are (nπ/L)² for n = 1, 2, … .",
+      "citation": "[Sample] Mira Han, The spectrum of an interval, lecture notes.",
+      "url": "https://example.org/notes",
+      "papers": [
+        6,
+        7
+      ],
+      "animation": "",
+      "video": ""
+    }
+  ],
+  "department_url": "https://example.org/math",
+  "portrait_alt": ""
+}
+

@@ -1,0 +1,22 @@
+# Mathfolio Ribbon v1.0
+
+Extract the archive and open [the demo](site/index.html) in a browser with JavaScript enabled. The researcher and all eight publications are fictional.
+
+## Edit and preview
+
+1. Edit profile.json as UTF-8 in a text editor. Keep the template identifier unchanged.
+2. In the folder containing build.py, run `py -3 build.py` or `python build.py` on Windows, or `python3 build.py` on macOS or Linux. Use Python 3.10 or later. No external packages are needed.
+3. Refresh site/index.html. Rebuilding replaces that file, so make changes in the source files.
+
+## Fields
+
+- **Home** uses name, role, institution, institution_url and about. Separate paragraphs with \n. Put a portrait in media, set portrait to its filename and add portrait_alt. Leave portrait empty for initials.
+- **Contact** uses email, optional phone, department, department_url, address and profiles. Map each profile label to a full web URL.
+- **Publications** uses papers. Give each paper a unique positive integer id, a four-digit numeric year, title, authors, venue and links. Map link labels to full HTTP or HTTPS URLs. Use {} for no links. The year filter updates automatically.
+- **Research** needs at least one entry in topics. Set title, heading and summary. Use statement for plain text or Unicode math. For typeset equations, use a figure. Set citation and url for the source. List related paper IDs in each topic’s papers array. Use [] for none.
+- **Media** belongs in media. Use filenames only. Set images to pairs such as [["result.png","Description of the theorem"]]. Supported formats include PNG, JPEG, WebP, GIF and trusted SVG. Set animation to standing-wave for interactive string modes or an empty string to disable it. Set video to the filename of your own MP4 or WebM. Prefer short clips since the entire file is embedded.
+- **More Info** uses [date, description] rows for education and positions and [date, title, location, URL] rows for events. Use an empty string for a missing URL. Empty arrays hide the corresponding sections. Empty all three to hide More Info. Empty the main papers array and all related paper lists to hide Publications.
+
+## Publish
+
+While demo is true, the page displays a demo notice and requests no indexing. This is not access control. Replace all sample records and media, set demo to false and rebuild. The builder rejects common sample markers and invalid paper references. Check your links, contact details, media permissions and mobile layout. Publish only site/index.html. Keep the editable package for future updates.

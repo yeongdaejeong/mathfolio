@@ -1,0 +1,10 @@
+Mathfolio Ribbon v1.0
+
+ZIP을 모두 풀고 START.html을 여세요. 예제는 site/index.html에 있습니다.
+한국어 설명서 README.ko.md
+개인 정보는 profile.json에서 교체한 뒤 python build.py를 실행하세요.
+공개할 파일은 site/index.html 하나입니다.
+
+Extract the ZIP and open START.html. Preview site/index.html offline.
+Read README.en.md, edit profile.json and run python build.py.
+Publish only site/index.html.

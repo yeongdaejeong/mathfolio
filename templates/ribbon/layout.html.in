@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{robots}}
+<meta name="generator" content="Mathfolio Ribbon v1.0">
+<title>{{name}} | Home</title>
+<style>{{style}}</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main">
+<a href="#home">Home</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#more">More Info</a>
+</nav>
+</header>
+<main>
+<svg id="waves" aria-hidden="true" viewBox="0 0 1440 460" preserveAspectRatio="none"></svg>
+<section id="home">
+<div>
+<p class="label">About me</p>
+<h1>{{name}}</h1>
+{{intro}}
+</div>
+{{portrait}}
+</section>
+<section hidden id="research"><h1>Research</h1>{{research}}</section>
+<section hidden id="publications">
+<h1>Publications</h1>
+<form role="search">
+<input type="search" aria-label="Search publications" placeholder="Title, author, journal or DOI">
+<select id="year" aria-label="Publication year"><option value="">All years</option></select>
+<button type="submit">Search</button>
+</form>
+<div class="tools"><output aria-live="polite"></output><button id="browse">View all publications</button></div>
+<div hidden class="results" tabindex="0" role="region" aria-label="Search results"></div>
+</section>
+<section hidden id="more"><h1>More Info</h1><div class="career" tabindex="0">{{bio}}</div></section>
+</main>
+<footer>
+<h2>Contact</h2>
+{{contact}}
+{{notice}}
+</footer>
+<dialog aria-label="Research excerpt"><button autofocus>Close ×</button><img alt=""></dialog>
+<script type="application/json" id="library">{{papers}}</script>
+<script>{{script}}</script>
+</body></html>
