@@ -1,3 +1,16 @@
+(() => {
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll('.theme-switch button');
+  function apply(mode) {
+    root.dataset.theme = mode;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+  }
+  apply(root.dataset.theme || 'light');
+  for (const b of buttons) b.addEventListener('click', () => {
+    apply(b.dataset.mode);
+    try { localStorage.setItem('mathfolio.ribbon.theme', b.dataset.mode); } catch {}
+  });
+})();
 const $ = s => document.querySelector(s);
 function route(){
   const current = [...document.querySelectorAll('nav a')].find(a=>a.hash===location.hash)||$('nav a');

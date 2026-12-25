@@ -6,6 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="generator" content="Mathfolio Ribbon v1.0">
 <title>Mira Han | Home</title>
+<script>
+try {
+  if (localStorage.getItem('mathfolio.ribbon.theme') === 'dark')
+    document.documentElement.dataset.theme = 'dark';
+} catch {}
+</script>
 <style>:root{--ink:#172f48;--blue:#285e88;--line:#bccfdd;--serif:Georgia,'Times New Roman',serif;--band:clamp(430px,52svh,540px)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -151,10 +157,46 @@ footer small{display:block;color:#586d7d;margin:14px auto 0}
  .mode-tools button,.mode-tools select{font-size:12px}
  #research{padding:0}
 }
+
+header{position:relative}
+.theme-switch{position:absolute;right:clamp(16px,4vw,72px);bottom:30px;display:flex;padding:2px;border:1px solid var(--line);border-radius:24px}
+.theme-switch button{width:36px;height:32px;display:grid;place-items:center;border-radius:20px}
+.theme-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.theme-switch button:hover{background:#669dc726}
+.theme-switch button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.theme-switch button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:720px){
+ header{height:104px;padding-bottom:15px}
+ .theme-switch{top:7px;bottom:auto}
+}
+:root{--page:#fdfdfc}
+:root[data-theme=dark]{color-scheme:dark;--page:#101a25;--ink:#e7f0fa;--blue:#99cff7;--line:#415c74;--panel:#152536;--muted:#b5c8d9}
+[data-theme=dark] body{background:var(--page)}
+[data-theme=dark] main{background:#1b3247}
+[data-theme=dark] #waves{filter:brightness(1.65)}
+[data-theme=dark] .intro{color:#d4e3ef}
+[data-theme=dark] :is(address,.locator,.byline,footer small){color:var(--muted)}
+[data-theme=dark] :is(.finding,.results,.career){background:var(--panel);scrollbar-color:#769ab8 var(--panel)}
+[data-theme=dark] :is(li,article){border-color:var(--line)}
+[data-theme=dark] :is(#year,input,.section-jumps button){background:var(--panel);color:var(--ink)}
+[data-theme=dark] input::placeholder{color:var(--muted)}
+[data-theme=dark] :is(form,dialog) button{color:var(--page)}
+[data-theme=dark] .section-jumps button:is(:hover,:focus-visible){background:#314c65}
+[data-theme=dark] :is(.zoom img,dialog img){background:white}
+
+[data-theme=dark] .initials{color:var(--ink);background:radial-gradient(circle at 65% 30%,#365673,#203c56);border-color:#496780;outline-color:#7091ac}
+[data-theme=dark] .mode{border-color:var(--line)}
+[data-theme=dark] .mode-tools select{background:var(--panel)}
+[data-theme=dark] .mode .curve{stroke:var(--blue)}
+[data-theme=dark] .mode svg g{fill:var(--ink)}
 </style>
 </head>
 <body>
 <header>
+<div class="theme-switch" role="group" aria-label="Color theme">
+<button type="button" data-mode="light" title="Light mode" aria-label="Light mode"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<button type="button" data-mode="dark" title="Dark mode" aria-label="Dark mode"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg></button>
+</div>
 <nav aria-label="Main">
 <a href="#home">Home</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#more">More Info</a>
 </nav>
@@ -201,7 +243,20 @@ footer small{display:block;color:#586d7d;margin:14px auto 0}
 </footer>
 <dialog aria-label="Research excerpt"><button autofocus>Close ×</button><img alt=""></dialog>
 <script type="application/json" id="library">[{"id": 1, "year": 2026, "title": "Modes on a vibrating string", "authors": "Mira Han", "venue": "Preprint", "links": {"Paper": "https://example.org/papers/1"}}, {"id": 2, "year": 2026, "title": "A note on insulated boundaries", "authors": "Mira Han", "venue": "Preprint", "links": {"Paper": "https://example.org/papers/2"}}, {"id": 3, "year": 2025, "title": "Decay of higher harmonics", "authors": "Mira Han", "venue": "Preprint", "links": {"Paper": "https://example.org/papers/3"}}, {"id": 4, "year": 2025, "title": "Energy estimates for periodic waves", "authors": "Mira Han", "venue": "Preprint", "links": {"Paper": "https://example.org/papers/4"}}, {"id": 5, "year": 2024, "title": "Rescaling the heat kernel", "authors": "Mira Han", "venue": "Journal of Sample Mathematics", "links": {"Paper": "https://example.org/papers/5"}}, {"id": 6, "year": 2024, "title": "Spectral gaps on intervals", "authors": "Mira Han", "venue": "Journal of Sample Mathematics", "links": {"Paper": "https://example.org/papers/6"}}, {"id": 7, "year": 2023, "title": "A comparison of Fourier bases", "authors": "Mira Han", "venue": "Journal of Sample Mathematics", "links": {"Paper": "https://example.org/papers/7"}}, {"id": 8, "year": 2023, "title": "Waves in bounded domains", "authors": "Mira Han", "venue": "Journal of Sample Mathematics", "links": {"Paper": "https://example.org/papers/8"}}]</script>
-<script>const $ = s => document.querySelector(s);
+<script>(() => {
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll('.theme-switch button');
+  function apply(mode) {
+    root.dataset.theme = mode;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+  }
+  apply(root.dataset.theme || 'light');
+  for (const b of buttons) b.addEventListener('click', () => {
+    apply(b.dataset.mode);
+    try { localStorage.setItem('mathfolio.ribbon.theme', b.dataset.mode); } catch {}
+  });
+})();
+const $ = s => document.querySelector(s);
 function route(){
   const current = [...document.querySelectorAll('nav a')].find(a=>a.hash===location.hash)||$('nav a');
   document.querySelectorAll('nav a').forEach(a=>a.removeAttribute('aria-current'));

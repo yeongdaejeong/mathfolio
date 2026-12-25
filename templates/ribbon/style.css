@@ -143,3 +143,35 @@ footer small{display:block;color:#586d7d;margin:14px auto 0}
  .mode-tools button,.mode-tools select{font-size:12px}
  #research{padding:0}
 }
+
+header{position:relative}
+.theme-switch{position:absolute;right:clamp(16px,4vw,72px);bottom:30px;display:flex;padding:2px;border:1px solid var(--line);border-radius:24px}
+.theme-switch button{width:36px;height:32px;display:grid;place-items:center;border-radius:20px}
+.theme-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.theme-switch button:hover{background:#669dc726}
+.theme-switch button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.theme-switch button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:720px){
+ header{height:104px;padding-bottom:15px}
+ .theme-switch{top:7px;bottom:auto}
+}
+:root{--page:#fdfdfc}
+:root[data-theme=dark]{color-scheme:dark;--page:#101a25;--ink:#e7f0fa;--blue:#99cff7;--line:#415c74;--panel:#152536;--muted:#b5c8d9}
+[data-theme=dark] body{background:var(--page)}
+[data-theme=dark] main{background:#1b3247}
+[data-theme=dark] #waves{filter:brightness(1.65)}
+[data-theme=dark] .intro{color:#d4e3ef}
+[data-theme=dark] :is(address,.locator,.byline,footer small){color:var(--muted)}
+[data-theme=dark] :is(.finding,.results,.career){background:var(--panel);scrollbar-color:#769ab8 var(--panel)}
+[data-theme=dark] :is(li,article){border-color:var(--line)}
+[data-theme=dark] :is(#year,input,.section-jumps button){background:var(--panel);color:var(--ink)}
+[data-theme=dark] input::placeholder{color:var(--muted)}
+[data-theme=dark] :is(form,dialog) button{color:var(--page)}
+[data-theme=dark] .section-jumps button:is(:hover,:focus-visible){background:#314c65}
+[data-theme=dark] :is(.zoom img,dialog img){background:white}
+
+[data-theme=dark] .initials{color:var(--ink);background:radial-gradient(circle at 65% 30%,#365673,#203c56);border-color:#496780;outline-color:#7091ac}
+[data-theme=dark] .mode{border-color:var(--line)}
+[data-theme=dark] .mode-tools select{background:var(--panel)}
+[data-theme=dark] .mode .curve{stroke:var(--blue)}
+[data-theme=dark] .mode svg g{fill:var(--ink)}
