@@ -60,22 +60,24 @@ if not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+',d['email']):
 email=t(d['email'])
 mail=f'<a href="mailto:{email}">{email}</a>'
 phone = d.get('phone','').strip()
-contact = mail
+contact = f'<div class="direct"><a href="mailto:{email}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>{email}</a>'
 if phone:
     number = re.sub('[^0-9+]', '', phone)
-    contact += f' · <a href="tel:{number}">{t(phone)}</a>'
+    contact += f'<a href="tel:{number}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M3 4Q3 2 5 2H8L10 8 7.5 10Q10 15 14 16.5L16 14 22 16V19Q22 22 19 22C10 21 3 13 3 4Z"/></svg>{t(phone)}</a>'
+contact += '</div>'
 profiles=''.join(link(url,label+' ↗') for label,url in d['profiles'].items() if url)
 education=dates(d['education'])
 positions=dates(d['positions'])
 role=t(d['role'])
 institution=t(d['institution'])
 address=t(d['address'])
+footer_address = '<address><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'+address+'</address>' if address.strip() else ''
 years=''.join(f'<option>{y}</option>' for y in sorted({p['year'] for p in papers.values()},reverse=True))
 demo='<meta name="robots" content="noindex,nofollow">' if d['demo'] else ''
 notice='<div style="text-align:center;font-size:14px;padding:12px">Demo · Fictional profile and publications</div>' if d['demo'] else ''
 head=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">{demo}
-<meta name="generator" content="{VERSION}"><link rel="stylesheet" href="style.css?v=1.4-menu">'''
+<meta name="generator" content="{VERSION}"><link rel="stylesheet" href="style.css?v=1.4-contact">'''
 
 theme=d['theme']
 if theme not in ('A','B','C'):
@@ -136,7 +138,7 @@ for key,title,body,rows in pages:
 <script src="colors.js?v=1.4"></script></head><body class="{key}">
 <header><div class="mast"><h1><a href="index.html">{name}</a></h1><nav aria-label="Main">{nav}</nav></div></header>
 <div class="reading" tabindex="0" role="region" aria-label="Page content"><main>{body}</main><div class="reading-strip" aria-hidden="true"></div>
-<footer id="contact"><h2>Contact</h2>{contact}<address>{address}</address><div id="academic-links">{profiles}</div>{notice}</footer></div>
+<footer id="contact"><h2>Contact</h2>{contact}{footer_address}<div id="academic-links">{profiles}</div>{notice}</footer></div>
 <button id="colors-toggle" popovertarget="colors" hidden></button><div id="colors" popover aria-label="Theme"></div>
 <button class="contents-trigger" popovertarget="contents" aria-label="Contents"><span>☰　Contents</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button><nav id="contents" popover aria-label="Contents">{menu}<a href="#contact">Contact</a></nav>
 <script>const menu=document.querySelector('#contents');menu.onclick=e=>{{if(e.target.closest('a'))menu.hidePopover()}}</script>

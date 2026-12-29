@@ -206,6 +206,11 @@ ol li.selected{background:var(--foot);box-shadow:-4px 0 var(--trim)}
  .index aside.career{border-bottom:0;margin-bottom:0;padding-bottom:0}
  .index .career #education{margin-top:32px}
 }
+
+#contact .direct{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 24px}
+#contact .direct a{display:inline-flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+#contact address svg{vertical-align:-3px;margin-right:8px}#contact .direct svg,#contact address svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+@media(max-width:760px){#contact .direct{column-gap:14px}#contact .direct a{gap:4px}}
 </style>
 <script src="colors.js?v=1.4"></script></head>
 <body class="index">
@@ -234,8 +239,8 @@ ol li.selected{background:var(--foot);box-shadow:-4px 0 var(--trim)}
 <dt>2009–2012</dt><dd>Visiting Assistant Professor, Texas A&amp;M University</dd></dl></section>
 </aside></main><div class="reading-strip" aria-hidden="true"></div>
 <footer id="contact"><h2>Contact</h2>
-<div><a href="mailto:bkwon@unist.ac.kr">bkwon@unist.ac.kr</a> <span>·</span> <a href="tel:+82522173142">+82 52 217 3142</a></div>
-<address>UNIST, Ulsan 44919, Republic of Korea</address>
+<div class="direct"><a href="mailto:bkwon@unist.ac.kr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>bkwon@unist.ac.kr</a><a href="tel:+82522173142"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M3 4Q3 2 5 2H8L10 8 7.5 10Q10 15 14 16.5L16 14 22 16V19Q22 22 19 22C10 21 3 13 3 4Z"/></svg>+82 52 217 3142</a></div>
+<address><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>UNIST, Ulsan 44919, Republic of Korea</address>
 <div id="academic-links" role="group" aria-label="Academic Profiles">
 <a href="https://scholar.google.com/citations?user=GzuO2OYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
 <a href="https://orcid.org/0000-0002-6657-8812" target="_blank" rel="noopener">ORCID <span aria-hidden="true">↗</span></a>

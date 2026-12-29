@@ -200,3 +200,8 @@ ol li.selected{background:var(--foot);box-shadow:-4px 0 var(--trim)}
  .index aside.career{border-bottom:0;margin-bottom:0;padding-bottom:0}
  .index .career #education{margin-top:32px}
 }
+
+#contact .direct{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 24px}
+#contact .direct a{display:inline-flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+#contact address svg{vertical-align:-3px;margin-right:8px}#contact .direct svg,#contact address svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+@media(max-width:760px){#contact .direct{column-gap:14px}#contact .direct a{gap:4px}}
